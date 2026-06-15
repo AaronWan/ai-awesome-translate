@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AI Awesome Translate"
+  },
+  "extDescription": {
+    "message": "AI-powered translation with selection popup and full-page bilingual mode. Supports OpenAI, Claude, Gemini, DeepSeek, Qwen and custom APIs."
+  },
+  "cmdTranslatePage": {
+    "message": "Translate current page"
+  }
+}

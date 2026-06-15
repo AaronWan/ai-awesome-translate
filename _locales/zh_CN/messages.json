@@ -1,0 +1,11 @@
+{
+  "extName": {
+    "message": "AI Awesome Translate"
+  },
+  "extDescription": {
+    "message": "AI 驱动的翻译工具，支持划词翻译和全页双语对照。支持 OpenAI、Claude、Gemini、DeepSeek、通义千问及自定义 API。"
+  },
+  "cmdTranslatePage": {
+    "message": "翻译当前页面"
+  }
+}

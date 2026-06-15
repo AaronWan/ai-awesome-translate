@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Awesome Translate - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <img src="../icons/icon48.png" alt="" width="32" height="32">
+      <div>
+        <h1>AI Awesome Translate</h1>
+        <p class="subtitle">Configure your AI translation provider</p>
+      </div>
+    </header>
+
+    <!-- Provider Selection -->
+    <section class="card">
+      <h2>Translation Provider</h2>
+      <div class="provider-grid" id="providerGrid">
+        <label class="provider-card" data-provider="openai">
+          <input type="radio" name="provider" value="openai">
+          <div class="provider-name">OpenAI</div>
+          <div class="provider-desc">GPT-4o, GPT-4o-mini</div>
+        </label>
+        <label class="provider-card" data-provider="claude">
+          <input type="radio" name="provider" value="claude">
+          <div class="provider-name">Claude</div>
+          <div class="provider-desc">Anthropic Claude</div>
+        </label>
+        <label class="provider-card" data-provider="gemini">
+          <input type="radio" name="provider" value="gemini">
+          <div class="provider-name">Gemini</div>
+          <div class="provider-desc">Google Gemini</div>
+        </label>
+        <label class="provider-card" data-provider="deepseek">
+          <input type="radio" name="provider" value="deepseek">
+          <div class="provider-name">DeepSeek</div>
+          <div class="provider-desc">DeepSeek Chat</div>
+        </label>
+        <label class="provider-card" data-provider="qwen">
+          <input type="radio" name="provider" value="qwen">
+          <div class="provider-name">Qwen</div>
+          <div class="provider-desc">通义千问</div>
+        </label>
+        <label class="provider-card" data-provider="custom">
+          <input type="radio" name="provider" value="custom">
+          <div class="provider-name">Custom</div>
+          <div class="provider-desc">OpenAI-compatible API</div>
+        </label>
+      </div>
+    </section>
+
+    <!-- Provider Configuration -->
+    <section class="card" id="providerConfig">
+      <h2>Provider Configuration</h2>
+
+      <div class="form-group">
+        <label for="apiKey">API Key</label>
+        <div class="input-wrapper">
+          <input type="password" id="apiKey" placeholder="Enter your API key" autocomplete="off">
+          <button type="button" id="toggleKey" class="btn-icon" title="Toggle visibility">
+            <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="model">Model</label>
+        <select id="model">
+          <!-- Populated dynamically -->
+        </select>
+      </div>
+
+      <div class="form-group" id="baseUrlGroup" style="display: none;">
+        <label for="baseUrl">API Base URL</label>
+        <input type="text" id="baseUrl" placeholder="https://api.example.com">
+        <div class="hint">Leave empty to use default endpoint. E.g. https://api.minimaxi.com/anthropic for MiniMax</div>
+      </div>
+
+      <div class="test-section">
+        <button type="button" id="testBtn" class="btn-test">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Test Connection
+        </button>
+        <span id="testSpinner" class="spinner" style="display:none;"></span>
+      </div>
+      <div id="testResult" class="test-result" style="display:none;">
+        <div class="test-result-header">
+          <span id="testStatusIcon"></span>
+          <span id="testStatusText"></span>
+          <span id="testTime" class="test-time"></span>
+        </div>
+        <div id="testOutput" class="test-output"></div>
+      </div>
+      <div id="keyStatus" class="status"></div>
+    </section>
+
+    <!-- Language Settings -->
+    <section class="card">
+      <h2>Language</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="sourceLang">Source Language</label>
+          <select id="sourceLang">
+            <option value="auto">Auto Detect</option>
+            <option value="en">English</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="ru">Русский</option>
+            <option value="ar">العربية</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="targetLang">Target Language</label>
+          <select id="targetLang">
+            <option value="zh-CN">简体中文</option>
+            <option value="en">English</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="ru">Русский</option>
+            <option value="ar">العربية</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Advanced Options -->
+    <section class="card">
+      <h2>Advanced</h2>
+      <div class="form-group">
+        <label for="customPrompt">Custom Translation Prompt (optional)</label>
+        <textarea id="customPrompt" rows="4" placeholder="Use {{text}}, {{sourceLang}}, {{targetLang}} as placeholders.&#10;&#10;Example: Translate {{text}} from {{sourceLang}} to {{targetLang}} in a casual tone."></textarea>
+        <div class="hint">Leave empty to use the default prompt. Variables: {{text}}, {{sourceLang}}, {{targetLang}}</div>
+      </div>
+    </section>
+
+    <!-- Save status -->
+    <div id="saveToast" class="toast">Settings saved</div>
+  </div>
+
+  <script src="../lib/providers/base.js"></script>
+  <script src="../lib/providers/openai.js"></script>
+  <script src="../lib/providers/claude.js"></script>
+  <script src="../lib/providers/gemini.js"></script>
+  <script src="../lib/providers/deepseek.js"></script>
+  <script src="../lib/providers/qwen.js"></script>
+  <script src="../lib/providers/custom.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

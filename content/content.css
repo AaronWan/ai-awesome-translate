@@ -1,0 +1,70 @@
+/* AI Awesome Translate - Injected styles */
+
+/* Translate trigger icon */
+.aat-trigger {
+  position: absolute;
+  z-index: 2147483647;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+}
+
+.aat-trigger:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+.aat-trigger svg {
+  width: 16px;
+  height: 16px;
+  fill: #fff;
+}
+
+/* Bilingual translation paragraph */
+.aat-translated {
+  background: rgba(99, 102, 241, 0.06);
+  border-left: 3px solid #6366f1;
+  padding: 4px 8px;
+  margin: 4px 0;
+  font-style: normal;
+  color: #4338ca;
+  border-radius: 0 4px 4px 0;
+  transition: opacity 0.3s ease;
+  line-height: 1.6;
+}
+
+.aat-translated.aat-loading {
+  color: #9ca3af;
+  animation: aat-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes aat-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.aat-translated.aat-error {
+  color: #dc2626;
+  border-left-color: #dc2626;
+  background: rgba(220, 38, 38, 0.06);
+}
+
+/* Page translation progress bar */
+.aat-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  z-index: 2147483647;
+  transition: width 0.3s ease;
+}
